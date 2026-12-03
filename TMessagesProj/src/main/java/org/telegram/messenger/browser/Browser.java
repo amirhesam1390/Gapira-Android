@@ -367,18 +367,18 @@ public class Browser {
             return;
         }
 
-        String gapiraHost = uri.getHost();
-        if ("gapira.ir".equalsIgnoreCase(gapiraHost)
-                || "www.gapira.ir".equalsIgnoreCase(gapiraHost)) {
+        String gapramHost = uri.getHost();
+        if ("gapram.ir".equalsIgnoreCase(gapramHost)
+                || "www.gapram.ir".equalsIgnoreCase(gapramHost)) {
             try {
-                android.content.Intent gapiraIntent =
+                android.content.Intent gapramIntent =
                         new android.content.Intent(context, org.telegram.ui.LaunchActivity.class);
-                gapiraIntent.setAction(android.content.Intent.ACTION_VIEW);
-                gapiraIntent.setData(uri);
-                gapiraIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                gapramIntent.setAction(android.content.Intent.ACTION_VIEW);
+                gapramIntent.setData(uri);
+                gapramIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
                         | android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
                         | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                context.startActivity(gapiraIntent);
+                context.startActivity(gapramIntent);
             } catch (Exception e) {
                 FileLog.e(e);
             }

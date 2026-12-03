@@ -3436,7 +3436,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                 statusDrawable.center = true;
-                SpannableStringBuilder ssb = new SpannableStringBuilder("گپیرا");
+                SpannableStringBuilder ssb = new SpannableStringBuilder("گپرام");
                 actionBar.setTitle(ssb, statusDrawable);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }

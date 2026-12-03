@@ -252,28 +252,28 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="vnd.android.cursor.item/vnd.org.telegram.messenger.android.profile"/>
             </intent-filter>
-            <!-- Gapira verified HTTPS App Link -->
+            <!-- Gapram verified HTTPS App Link -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="gapira.ir"/>
+                <data android:scheme="https" android:host="gapram.ir"/>
             </intent-filter>
 
-            <!-- Gapira HTTP compatibility -->
+            <!-- Gapram HTTP compatibility -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="http" android:host="gapira.ir"/>
+                <data android:scheme="http" android:host="gapram.ir"/>
             </intent-filter>
 
-            <!-- Gapira private URI scheme -->
+            <!-- Gapram private URI scheme -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="gapira"/>
+                <data android:scheme="gapram"/>
             </intent-filter>
 
             <intent-filter>

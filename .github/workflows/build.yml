@@ -1,4 +1,4 @@
-name: Build Gapira Android
+name: Build Gapram Android
 
 on:
   push:
@@ -11,12 +11,12 @@ permissions:
 
 jobs:
   build:
-    name: Build Gapira APK
+    name: Build Gapram APK
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
     steps:
-      - name: Checkout Gapira
+      - name: Checkout Gapram
         uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -87,9 +87,9 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gapira-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: gapram-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            gapira-gradle-${{ runner.os }}-
+            gapram-gradle-${{ runner.os }}-
 
       - name: Check Build Environment
         run: |
@@ -99,7 +99,7 @@ jobs:
           df -h
           free -h
 
-      - name: Build Gapira ARM32 + ARM64 Debug
+      - name: Build Gapram ARM32 + ARM64 Debug
         run: |
           ./gradlew \
             :TMessagesProj_AppStandalone:assembleAfatDebug \
@@ -135,11 +135,11 @@ jobs:
             exit 1
           }
 
-      - name: Upload Gapira APK
+      - name: Upload Gapram APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Gapira-Android-APK
+          name: Gapram-Android-APK
           path: "**/build/outputs/apk/**/*.apk"
           if-no-files-found: error
           retention-days: 14
@@ -147,5 +147,5 @@ jobs:
       - name: Final Report
         if: always()
         run: |
-          echo "Gapira Build Finished"
+          echo "Gapram Build Finished"
           df -h

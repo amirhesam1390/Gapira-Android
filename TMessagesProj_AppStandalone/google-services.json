@@ -68,7 +68,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:357344398607:android:ce1dc532159b9c8b37c27a",
         "android_client_info": {
-          "package_name": "ir.gapira.android"
+          "package_name": "ir.gapram.android"
         }
       },
       "oauth_client": [
@@ -97,7 +97,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:357344398607:android:0be99b179b924fc037c27a",
         "android_client_info": {
-          "package_name": "ir.gapira.android.web"
+          "package_name": "ir.gapram.android.web"
         }
       },
       "oauth_client": [

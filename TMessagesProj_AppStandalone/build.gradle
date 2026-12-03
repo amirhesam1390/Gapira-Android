@@ -27,7 +27,7 @@ android {
     compileSdkVersion 36
     buildToolsVersion '36.0.0'
 
-    defaultConfig.applicationId = "ir.gapira.android.web"
+    defaultConfig.applicationId = "ir.gapram.android.web"
 
 
     lintOptions {
@@ -154,7 +154,7 @@ android {
     buildFeatures {
         buildConfig = true
     }
-    namespace 'ir.gapira.android.web'
+    namespace 'ir.gapram.android.web'
 
     lintOptions {
         checkReleaseBuilds false

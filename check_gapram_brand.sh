@@ -4,12 +4,12 @@ set +e
 ROOT="/opt/nava-android"
 cd "$ROOT" || exit 1
 
-OUT="/tmp/gapira_brand_report.txt"
+OUT="/tmp/gapram_brand_report.txt"
 : > "$OUT"
 
 {
     echo "======================================"
-    echo "       GAPIRA BRAND AUDIT"
+    echo "       GAPRAM BRAND AUDIT"
     echo "======================================"
     echo "Project: $ROOT"
     echo "Date: $(date)"
@@ -36,7 +36,7 @@ OUT="/tmp/gapira_brand_report.txt"
     find TMessagesProj/src/main/res \
       TMessagesProj_AppStandalone/src/main/res \
       -type f 2>/dev/null |
-    grep -Ei '/(mipmap|drawable)[^/]*/.*(launcher|ic_launcher|icon|logo|gapira)' |
+    grep -Ei '/(mipmap|drawable)[^/]*/.*(launcher|ic_launcher|icon|logo|gapram)' |
     sort
 
     echo
@@ -45,10 +45,10 @@ OUT="/tmp/gapira_brand_report.txt"
       -type f \( -name "*.xml" \) \
       -path "*/res/*" 2>/dev/null |
     while read -r f; do
-        if grep -qiE 'foreground|background|monochrome|ic_launcher|gapira_logo' "$f"; then
+        if grep -qiE 'foreground|background|monochrome|ic_launcher|gapram_logo' "$f"; then
             echo
             echo "--- $f ---"
-            grep -niE 'foreground|background|monochrome|ic_launcher|gapira_logo' "$f"
+            grep -niE 'foreground|background|monochrome|ic_launcher|gapram_logo' "$f"
         fi
     done
 
@@ -57,7 +57,7 @@ OUT="/tmp/gapira_brand_report.txt"
     find TMessagesProj/src/main/res \
       TMessagesProj_AppStandalone/src/main/res \
       -type f 2>/dev/null |
-    grep -Ei 'splash|gapira_logo|launch' |
+    grep -Ei 'splash|gapram_logo|launch' |
     sort
 
     echo
@@ -77,8 +77,8 @@ OUT="/tmp/gapira_brand_report.txt"
     done | head -250
 
     echo
-    echo "========== 7. GAPIRA BRAND REFERENCES =========="
-    grep -Rni 'Gapira\|gapira' \
+    echo "========== 7. GAPRAM BRAND REFERENCES =========="
+    grep -Rni 'Gapram\|gapram' \
       TMessagesProj/src/main \
       TMessagesProj_AppStandalone/src/main \
       --include="*.xml" \
@@ -90,7 +90,7 @@ OUT="/tmp/gapira_brand_report.txt"
     find TMessagesProj/src/main/res \
       TMessagesProj_AppStandalone/src/main/res \
       -type f 2>/dev/null |
-    grep -Ei 'launcher|icon|logo|gapira' |
+    grep -Ei 'launcher|icon|logo|gapram' |
     while read -r f; do
         file "$f" 2>/dev/null
     done

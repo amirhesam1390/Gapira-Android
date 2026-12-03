@@ -27,7 +27,7 @@
     {
       "client_info": {
         "mobilesdk_app_id": "1:357344398607:android:ce1dc532159b9c8b37c27a",
-        "android_client_info": {"package_name": "ir.gapira.android"}
+        "android_client_info": {"package_name": "ir.gapram.android"}
       },
       "oauth_client": [{"client_id": "357344398607-rmhjgvbk1tqsck5bv0hf7r3o2o7ivgoa.apps.googleusercontent.com", "client_type": 3}],
       "api_key": [{"current_key": "AIzaSyDhU_GVFhdIE6DWyPam5DocTmsiib5EJM0"}],

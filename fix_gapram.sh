@@ -7,7 +7,7 @@ XML="$PROJECT/TMessagesProj/src/main/res/values/strings.xml"
 cd "$PROJECT"
 
 echo "======================================"
-echo "       GAPIRA ANDROID REPAIR"
+echo "       GAPRAM ANDROID REPAIR"
 echo "======================================"
 
 # بررسی مسیر پروژه
@@ -35,7 +35,7 @@ fixed = 0
 def fix_name(match):
     global fixed
     value = match.group(2)
-    new_value = value.replace("Gapira", "Telegram")
+    new_value = value.replace("Gapram", "Telegram")
     if value != new_value:
         fixed += 1
     return match.group(1) + new_value + match.group(3)
@@ -98,7 +98,7 @@ if missing:
 print(f"[PASS] All {len(required)} required resources exist")
 PY
 
-# بررسی باقی نماندن شناسه Gapira
+# بررسی باقی نماندن شناسه Gapram
 echo
 echo "[TEST 3] Resource identifier integrity"
 
@@ -111,7 +111,7 @@ xml = Path("TMessagesProj/src/main/res/values/strings.xml").read_text(
 )
 
 names = re.findall(r'\bname="([^"]+)"', xml)
-bad = [name for name in names if "Gapira" in name]
+bad = [name for name in names if "Gapram" in name]
 
 if bad:
     print("[FAIL] Invalid resource names:")
@@ -119,17 +119,17 @@ if bad:
         print(" -", name)
     raise SystemExit(1)
 
-print("[PASS] No Gapira resource identifiers remain")
+print("[PASS] No Gapram resource identifiers remain")
 PY
 
-# بررسی حفظ نام نمایشی Gapira
+# بررسی حفظ نام نمایشی Gapram
 echo
 echo "[TEST 4] App branding"
 
-if grep -q 'name="AppName">Gapira<' "$XML"; then
-    echo "[PASS] AppName is Gapira"
+if grep -q 'name="AppName">Gapram<' "$XML"; then
+    echo "[PASS] AppName is Gapram"
 else
-    echo "[FAIL] AppName is not Gapira"
+    echo "[FAIL] AppName is not Gapram"
     exit 1
 fi
 
@@ -163,7 +163,7 @@ git add TMessagesProj/src/main/res/values/strings.xml
 if git diff --cached --quiet; then
     echo "[INFO] تغییر جدیدی برای Commit وجود ندارد."
 else
-    git commit -m "Fix Gapira Android resource identifiers"
+    git commit -m "Fix Gapram Android resource identifiers"
 fi
 
 git push origin master
@@ -173,4 +173,4 @@ echo "======================================"
 echo "[SUCCESS] Repair and Push completed"
 echo "======================================"
 echo "حالا GitHub Actions را اجرا کن:"
-echo "https://github.com/amirhesam1390/Gapira-Android/actions"
+echo "https://github.com/amirhesam1390/Gapram-Android/actions"

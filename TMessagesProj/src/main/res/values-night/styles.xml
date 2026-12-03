@@ -22,7 +22,7 @@
         <item name="android:colorPrimary">#232d3a</item>
         <item name="android:navigationBarColor">#011633</item>
         <item name="android:forceDarkAllowed">false</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/gapira_icon_fg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/gapram_icon_fg</item>
         <item name="android:windowSplashScreenAnimationDuration">0</item>
         <item name="android:windowSplashScreenBackground">#011633</item>
     </style>
