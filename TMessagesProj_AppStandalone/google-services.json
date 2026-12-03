@@ -68,7 +68,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:357344398607:android:ce1dc532159b9c8b37c27a",
         "android_client_info": {
-          "package_name": "ir.gapram.android"
+          "package_name": "ir.gapira.android"
         }
       },
       "oauth_client": [
@@ -96,6 +96,35 @@
     {
       "client_info": {
         "mobilesdk_app_id": "1:357344398607:android:0be99b179b924fc037c27a",
+        "android_client_info": {
+          "package_name": "ir.gapira.android.web"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "357344398607-rmhjgvbk1tqsck5bv0hf7r3o2o7ivgoa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhU_GVFhdIE6DWyPam5DocTmsiib5EJM0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "357344398607-rmhjgvbk1tqsck5bv0hf7r3o2o7ivgoa.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357344398607:android:47e1e3da8d51808337c27a",
         "android_client_info": {
           "package_name": "ir.gapram.android.web"
         }
