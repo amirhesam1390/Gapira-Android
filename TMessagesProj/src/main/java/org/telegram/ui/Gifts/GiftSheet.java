@@ -843,7 +843,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             long pricePerMonthMax = 0;
             for (int i = options.size() - 1; i >= 0; i--) {
                 final TLRPC.TL_premiumGiftCodeOption option = options.get(i);
-                if ("XTR".equalsIgnoreCase(option.currency)) continue;
+                if ("XTR".equalsIgnoreCase(option.currency)) {
+                    premiumTiers.add(new GiftPremiumBottomSheet.GiftTier(option, null));
+                    continue;
+                }
                 Object starsOption = null;
                 for (TLRPC.TL_premiumGiftCodeOption o : options) {
                     if (o != option && "XTR".equalsIgnoreCase(o.currency) && o.months == option.months) {
@@ -901,7 +904,6 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             BoostRepository.loadGiftOptions(currentAccount, null, paymentOptions -> {
                 if (getContext() == null || !isShown()) return;
                 options = BoostRepository.filterGiftOptions(paymentOptions, 1);
-                options = BoostRepository.filterGiftOptionsByBilling(options);
                 if (!options.isEmpty()) {
                     updatePremiumTiers();
                     if (adapter != null) {
