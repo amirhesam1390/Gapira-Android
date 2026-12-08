@@ -1,3 +1,4 @@
+
 name: Build Gapram Android
 
 on:
@@ -11,9 +12,12 @@ permissions:
 
 jobs:
   build:
-    name: Build Gapram APK
+    name: Build Gapram Main Android
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+
+    env:
+      EXPECTED_PACKAGE: ir.gapram.android
 
     steps:
       - name: Checkout Gapram
@@ -54,17 +58,24 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
-      - name: Verify Source
+      - name: Verify Main App Configuration
         run: |
           set -e
 
           test -f gradlew
-          test -f settings.gradle
+          test -f TMessagesProj_App/build.gradle
           test -f TMessagesProj/build.gradle
-          test -f TMessagesProj_Modules/media/core_settings.gradle
 
-          echo "Source verification passed."
-          git submodule status --recursive
+          PACKAGE=$(grep '^APP_PACKAGE=' gradle.properties | cut -d= -f2)
+
+          echo "Configured package: $PACKAGE"
+
+          if [ "$PACKAGE" != "$EXPECTED_PACKAGE" ]; then
+            echo "ERROR: Main application package is incorrect."
+            exit 1
+          fi
+
+          echo "Main application package verified."
 
       - name: Configure Gradle
         run: |
@@ -87,65 +98,99 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gapram-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: gapram-main-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            gapram-gradle-${{ runner.os }}-
+            gapram-main-gradle-${{ runner.os }}-
 
       - name: Check Build Environment
         run: |
           java -version
-          cmake --version || true
           "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --version
           df -h
           free -h
 
-      - name: Build Gapram ARM32 + ARM64 Debug
+      - name: Build Main Gapram ARM32 + ARM64
         run: |
           ./gradlew \
-            :TMessagesProj_AppStandalone:assembleAfatDebug \
+            :TMessagesProj_App:assembleAfatDebug \
             --no-daemon \
             --stacktrace \
             --max-workers=2 \
             --build-cache
 
-      - name: Verify 32-bit and 64-bit APK
+      - name: Verify Main APK Package and Architectures
         run: |
+          set -e
+
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           FOUND=0
+
           while IFS= read -r APK; do
+            [ -f "$APK" ] || continue
+
+            PACKAGE=$("$AAPT" dump badging "$APK" | \
+              sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+
+            echo "Checking: $APK"
+            echo "Package: $PACKAGE"
+
+            if [ "$PACKAGE" != "$EXPECTED_PACKAGE" ]; then
+              echo "Skipping non-main APK."
+              continue
+            fi
+
             if unzip -l "$APK" | grep -q 'lib/armeabi-v7a/' &&
                unzip -l "$APK" | grep -q 'lib/arm64-v8a/'; then
-              echo "Both ARM architectures found in: $APK"
+
+              echo "Main package and both ARM architectures verified."
               FOUND=1
               break
             fi
-          done < <(find . -type f -name "*.apk")
+
+            echo "Main APK does not contain both ARM architectures."
+
+          done < <(find TMessagesProj_App/build/outputs/apk -type f -name "*.apk")
 
           if [ "$FOUND" -ne 1 ]; then
-            echo "ERROR: APK containing both ARM architectures was not found."
+            echo "ERROR: Main Gapram APK with both ARM architectures was not found."
             exit 1
           fi
 
-      - name: Find APK
-        if: success()
+      - name: Prepare Main APK Artifact
         run: |
-          find . -type f -name "*.apk" -exec ls -lh {} \;
+          set -e
 
-          find . -type f -name "*.apk" | grep -q . || {
-            echo "ERROR: APK not found"
-            exit 1
-          }
+          mkdir -p release
 
-      - name: Upload Gapram APK
-        if: success()
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+
+          for APK in $(find TMessagesProj_App/build/outputs/apk -type f -name "*.apk"); do
+            PACKAGE=$("$AAPT" dump badging "$APK" | \
+              sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+
+            if [ "$PACKAGE" = "$EXPECTED_PACKAGE" ] &&
+               unzip -l "$APK" | grep -q 'lib/armeabi-v7a/' &&
+               unzip -l "$APK" | grep -q 'lib/arm64-v8a/'; then
+
+              cp "$APK" release/Gapram-Main-Android.apk
+              break
+            fi
+          done
+
+          test -s release/Gapram-Main-Android.apk
+          ls -lh release/Gapram-Main-Android.apk
+
+      - name: Upload Main Gapram APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gapram-Android-APK
-          path: "**/build/outputs/apk/**/*.apk"
+          name: Gapram-Main-Android
+          path: release/Gapram-Main-Android.apk
           if-no-files-found: error
           retention-days: 14
 
       - name: Final Report
         if: always()
         run: |
-          echo "Gapram Build Finished"
+          echo "Gapram Main Android Build Finished"
+          echo "Expected package: $EXPECTED_PACKAGE"
           df -h
